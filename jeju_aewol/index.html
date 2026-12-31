@@ -6,8 +6,8 @@
     <title>도토리 애월점 정산기</title>
 
     <!-- 📱 원본 PNG 이미지를 완벽하게 반영한 파비콘 및 모바일 앱 아이콘 -->
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/masher0093-collab/DOTORI_Aewol.html/main/DOTORI_Aweol.png">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/masher0093-collab/DOTORI_Aewol.html/main/DOTORI_Aweol.png">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/masher0093-collab/dotori_calculator/main/jeju_aewol/Image/DOTORI_Aweol.png">
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/masher0093-collab/dotori_calculator/main/jeju_aewol/Image/DOTORI_Aweol.png">
 
     <style>
         * {
@@ -224,7 +224,7 @@
             font-weight: 600;
         }
 
-        #card-sales-input {
+        .sales-input-field {
             width: 100%;
             padding: 12px 14px;
             border: 1px solid #ced4da;
@@ -277,9 +277,9 @@
 
         .author-table th, .author-table td {
             border: 1px solid #e9ecef;
-            padding: 10px 6px;
+            padding: 10px 4px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .author-table th {
@@ -291,22 +291,23 @@
         .input-with-unit {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
+            justify-content: center;
         }
 
         .author-table td input.author-headcount {
-            width: 90px;
-            padding: 6px 8px;
+            width: 48px;
+            padding: 6px 2px;
             text-align: right;
             border: 1px solid #ced4da;
             border-radius: 6px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             color: #adb5bd;
         }
 
         .merged-total-cell {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 800;
             color: #f39c12;
             background-color: #ffffff;
@@ -590,7 +591,12 @@
             
             <div style="margin-bottom: 12px;">
                 <label style="font-size: 14px; font-weight: bold; color: #3a86ef; display: block; margin-bottom: 6px;">카드 매출</label>
-                <input type="text" inputmode="numeric" id="card-sales-input" class="currency-input" value="0">
+                <input type="text" inputmode="numeric" id="card-sales-input" class="sales-input-field currency-input" value="0">
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="font-size: 14px; font-weight: bold; color: #3a86ef; display: block; margin-bottom: 6px;">계좌 수익</label>
+                <input type="text" inputmode="numeric" id="account-sales-input" class="sales-input-field currency-input" value="0">
             </div>
 
             <table class="sales-table">
@@ -613,7 +619,7 @@
             <div class="split-total-box">
                 <div class="split-total-left">
                     <span>총금액</span>
-                    <span style="font-size: 11px; font-weight: normal; opacity: 0.9;">(현금매출+카드)</span>
+                    <span style="font-size: 11px; font-weight: normal; opacity: 0.9;">(현금매출+카드+계좌)</span>
                 </div>
                 <div class="split-total-right" id="grand-total-sales">0원</div>
             </div>
@@ -639,11 +645,18 @@
                 </span> 작가별 인원수
             </div>
             <table class="author-table">
+                <colgroup>
+                    <col style="width: 22%;">
+                    <col style="width: 28%;">
+                    <col style="width: 26%;">
+                    <col style="width: 24%;">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th style="width: 28%;">번호</th>
-                        <th style="width: 42%;">인원수</th>
-                        <th style="width: 30%; color: #f39c12;">인원합계</th>
+                        <th>번호</th>
+                        <th>인원수</th>
+                        <th>금액</th>
+                        <th style="color: #f39c12;">인원합계</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -651,10 +664,11 @@
                         <td style="font-weight: bold;">1번 작가</td>
                         <td>
                             <div class="input-with-unit">
-                                <input type="text" inputmode="numeric" class="num-input author-headcount" value="0">
-                                <span style="font-size: 13px; font-weight: 700; color: #495057;">명</span>
+                                <input type="text" inputmode="numeric" class="num-input author-headcount" data-author="1" value="0">
+                                <span style="font-size: 12px; font-weight: 700; color: #495057;">명</span>
                             </div>
                         </td>
+                        <td id="author1-amount" style="font-weight: bold; color: #495057;">0원</td>
                         <td rowspan="3" class="merged-total-cell">
                             <span id="total-headcount">0</span>명
                         </td>
@@ -663,19 +677,21 @@
                         <td style="font-weight: bold;">2번 작가</td>
                         <td>
                             <div class="input-with-unit">
-                                <input type="text" inputmode="numeric" class="num-input author-headcount" value="0">
-                                <span style="font-size: 13px; font-weight: 700; color: #495057;">명</span>
+                                <input type="text" inputmode="numeric" class="num-input author-headcount" data-author="2" value="0">
+                                <span style="font-size: 12px; font-weight: 700; color: #495057;">명</span>
                             </div>
                         </td>
+                        <td id="author2-amount" style="font-weight: bold; color: #495057;">0원</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">3번 작가</td>
                         <td>
                             <div class="input-with-unit">
-                                <input type="text" inputmode="numeric" class="num-input author-headcount" value="0">
-                                <span style="font-size: 13px; font-weight: 700; color: #495057;">명</span>
+                                <input type="text" inputmode="numeric" class="num-input author-headcount" data-author="3" value="0">
+                                <span style="font-size: 12px; font-weight: 700; color: #495057;">명</span>
                             </div>
                         </td>
+                        <td id="author3-amount" style="font-weight: bold; color: #495057;">0원</td>
                     </tr>
                 </tbody>
             </table>
@@ -929,7 +945,8 @@
             }
 
             const cardSales = getNumericVal('#card-sales-input');
-            const grandTotalSales = netCashSales + cardSales;
+            const accountSales = getNumericVal('#account-sales-input');
+            const grandTotalSales = netCashSales + cardSales + accountSales;
             document.getElementById('grand-total-sales').textContent = grandTotalSales.toLocaleString() + '원';
 
             // 3. 액자 수량
@@ -965,12 +982,22 @@
             const frameGrandTotal = total10000 + total17000;
             document.getElementById('frame-grand-total').textContent = frameGrandTotal.toLocaleString();
 
-            // 4. 작가별 인원수
-            let totalHeadcount = 0;
+            // 4. 작가별 인원수 및 개별 금액 계산
+            let a1Head = 0, a2Head = 0, a3Head = 0;
             const headInputs = document.querySelectorAll('.author-headcount');
             headInputs.forEach(input => {
-                totalHeadcount += getNumericVal(input);
+                const authorNum = input.getAttribute('data-author');
+                const val = getNumericVal(input);
+                if (authorNum === '1') a1Head = val;
+                if (authorNum === '2') a2Head = val;
+                if (authorNum === '3') a3Head = val;
             });
+
+            document.getElementById('author1-amount').textContent = (a1Head * 8000).toLocaleString() + '원';
+            document.getElementById('author2-amount').textContent = (a2Head * 8000).toLocaleString() + '원';
+            document.getElementById('author3-amount').textContent = (a3Head * 8000).toLocaleString() + '원';
+
+            let totalHeadcount = a1Head + a2Head + a3Head;
             document.getElementById('total-headcount').textContent = totalHeadcount;
             const headcountAmount = totalHeadcount * 8000;
             document.getElementById('total-headcount-amount').textContent = headcountAmount.toLocaleString() + '원';
